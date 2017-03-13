@@ -21,13 +21,15 @@ It is important that the same filename is specified for both Tx and Rx. The UE R
 It is also possible to test the VBBU with an actual radio link. Two terminals, each one equipped with a USRP, are required. The one acting as the eNB will run the following command:
 
 ~~~
-./pdsch_enodeb -f [frequency (in Hz)] -g [gain (in dB)]
+./pdsch_enodeb -a addr=[IP] -l [amplitude] -g [gain (in dB)] -f [frequency (in Hz)] -p [PRBs] -m [MCS]
 ~~~
+
+where -a specifies the address of the selected USRP, -l and -g the signal amplitude and gain, -f the Tx frequency, -p the number of PRBs available (and, therefore, the Bw) and -m indicates the MCS index.
 
 At the UE side run:
 
 ~~~
-./pdsch_ue -f [frequency (in Hz)] -r 1234
+./pdsch_ue -a addr=[IP] -f [frequency (in Hz)] -r 1234
 ~~~
 
-It is important that the same frequency is specified for both Tx and Rx. The UE RNTI needs to be set to `0x1234` for this example to work. The MCS can be adjusted on real-time and, if srsGUI is installed, the constellations and spectrum can be visualized.
+It is important that the same frequency is specified for both Tx and Rx. The UE RNTI needs to be set to `0x1234` for this example to work. The MCS can be adjusted on real-time and, if srsGUI is installed, the constellations and spectrum can be visualized. Use -a to target different USRPs for Tx and Rx.
