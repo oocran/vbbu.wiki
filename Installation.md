@@ -39,6 +39,14 @@ sudo make install
 ~~~
 * Matlab/Octave: if there is an existing installation it will be detected by Cmake, for acceleration purposes.
 
+* InfluxDB: monitoring database. Included in OOCRAN installation.
+~~~
+sudo apt-get install influxdb
+~~~
+* Grafana: real-time data visualization Included in OOCRAN installation.
+~~~
+sudo apt-get install apt-transport-https grafana
+~~~
 ## Library installation
 Use the following instructions:
 ~~~
@@ -49,14 +57,7 @@ cd build
 cmake ../
 sudo make install 
 ~~~
-* InfluxDB: monitoring database
-~~~
-sudo apt-get install influxdb
-~~~
-* Grafana: real-time data visualization
-~~~
-sudo apt-get install apt-transport-https grafana
-~~~
+
 ## Recommended practices
 Edit the `/etc/sysctl.conf` file and add the following lines to change the read/write buffer size:
 
