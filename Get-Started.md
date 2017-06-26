@@ -37,7 +37,7 @@ It is important that the same frequency is specified for both Tx and Rx. The UE 
 ## InfluxDB monitoring
 Start the service with the following command:
 ~~~
-sudo service grafana-server start
+sudo service influxdb start
 ~~~
 To change default user, password or configuration edit file in `/etc/grafana/grafana.ini`.
 Type `influx` to start the InfluxDB shell and execute `CREATE DATABASE your_database_name`. Default DB name for OOCRAN is `oocran`. DEfault port is `8086`.
@@ -64,4 +64,11 @@ iterations 8
 ~~~
 This example provides a blueprint for the design of more complex scenarios, for instance, a dynamic planning where the provider has to account for the existing users before releasing or relocating them.
 
-## Grafana
+## Grafana data visualization
+Grafana can be used to connect with the InfluxDB database and plot the data for real-time analytics. Start the service with:
+~~~
+sudo service grafana-server start
+~~~
+Navigate to `localhost:3000` (default) with your browser of choice to start the GUI. Default credentials are `admin` as the user and `admin` as the password, too. You can either connect with the InfluxDB database, add a dashboard and query the data or you can import the provided Grafana template (`Grafana Template - PDSCH BLER.json`, located in the root folder). For the latter, edit the template if the default InfluxDB credentials were changed, and import it by clicking on the `Dashboard` tab and the `Import` button. Adjust the time range of the graph with the mouse (double click to zoom out).
+
+It is possible to use Grafana to set up alarms so if a threshold is reached, a script is launched and a parameter is changed. As an example, if the BLER is too high to comply with LTE standards the Turbo Decoder iterations can be increased automatically.
