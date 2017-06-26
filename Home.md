@@ -1,7 +1,4 @@
-#Virtual Base Band Unit
-
-Virtual BBU for OOCRAN
-===============
+# Virtual Base Band Unit for OOCRAN
 LTE use case developed to act as a Proof-of-concept for the OOCRAN project. It is based on [srsLTE](https://github.com/srsLTE/srsLTE), a fully-compliant open-source LTE library. Tested with a USRP N210 and UHD drivers.
 
 Features
