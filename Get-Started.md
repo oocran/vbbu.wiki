@@ -6,10 +6,10 @@ Once the library has been properly installed, move to the `build/srslte/examples
 Both transmission and reception can be done on a single computer acting as both the UE and the eNodeB. A random sequence of bits is sent and the symbols are saved on an intermediate text file. First, start the eNodeB transmission with:
 
 ~~~
-./pdsch_enodeb -o [filename]
+./pdsch_enodeb -o [filename] -s [SNR (in dB)]
 ~~~
 
-Refer to command help to list the extra control parameters that can be specified (i.e. available physical resource blocks). To initiate the receiver use:
+SNR (default = 10 dB) models the AWGN channel. Refer to usage to list the extra control parameters that can be specified (i.e. available physical resource blocks). To initiate the receiver use:
 
 ~~~
 ./pdsch_ue -r 1234 -i [filename]
@@ -33,3 +33,28 @@ At the UE side run:
 ~~~
 
 It is important that the same frequency is specified for both Tx and Rx. The UE RNTI needs to be set to `0x1234` for this example to work. The MCS can be adjusted on real-time and, if srsGUI is installed, the constellations and spectrum can be visualized. Use -a to target different USRPs for Tx and Rx.
+
+## Dynamic Reconfiguration
+
+## InfluxDB monitoring
+Start the service with the following command:
+~~~
+sudo service grafana-server start
+~~~
+To change default user, password or configuration edit file in `/etc/grafana/grafana.ini`.
+Type `influx` to start the InfluxDB shell and execute `CREATE DATABASE your_database_name`. Default DB name for OOCRAN is `oocran`. DEfault port is `8086`.
+Run `pdsch_ue` with the `-E` argument to enable real-time monitoring with the default parameters or specify any of the following options (default):
+~~~
+./pdsch_ue -E -B [DataBase name (oocran)] -N [NVF name (OOCRAN)] -I [IP (localhost)] -R [User (admin)] -W [Password (oocran)]
+~~~
+The example, as of now, writes the PDSCH BLER, the maximum number of Turbo Decode iterations and computing resources (CPU, RAM). To query the data open the InfluxDB shell (command `influx`) and type `USE your_database_name`. Query your data with `SELECT * FROM metric_NVF`. For example (default DB is `oocran`, default NVF is `OOCRAN`):
+~~~
+influx
+>> USE oocran
+>> SELECT * FROM BLER_OOCRAN
+>> SELECT * FROM cpu_OOCRAN
+...
+~~~
+To delete all the data from a metric use `DROP SERIES metric_NVF`. For further details about InfluxDB and query sintaxis refer to [the official documentation](https://docs.influxdata.com/influxdb/v1.2/introduction/getting_started/).
+
+## Grafana
