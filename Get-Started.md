@@ -34,8 +34,6 @@ At the UE side run:
 
 It is important that the same frequency is specified for both Tx and Rx. The UE RNTI needs to be set to `0x1234` for this example to work. The MCS can be adjusted on real-time and, if srsGUI is installed, the constellations and spectrum can be visualized. Use -a to target different USRPs for Tx and Rx.
 
-## Dynamic Reconfiguration
-
 ## InfluxDB monitoring
 Start the service with the following command:
 ~~~
@@ -55,6 +53,15 @@ influx
 >> SELECT * FROM cpu_OOCRAN
 ...
 ~~~
-To delete all the data from a metric use `DROP SERIES metric_NVF`. For further details about InfluxDB and query sintaxis refer to [the official documentation](https://docs.influxdata.com/influxdb/v1.2/introduction/getting_started/).
+To delete all the data from a metric use `DROP SERIES metric_NVF`. Use `quit` to exit the shell. For further details about InfluxDB and query sintaxis refer to [the official documentation](https://docs.influxdata.com/influxdb/v1.2/introduction/getting_started/).
+
+## Dynamic Reconfiguration
+In addition to monitoring, OOCRAN is built around the concept of being able to reconfigure parameters in real time, leveraging software-defined technology. As an example, the maximum number of iterations of the turbo decoder can be increased to improve QoS figures of merit (i.e. PDSCH BLER) or decreased to relax computing needs.
+
+In order to do so, create a `monitor.conf` in the same folder than the `pdsch_ue` example. Write a line containing the word `iterations` followed by an space and a number between 1 and 10. As an example:
+~~~
+iterations 8
+~~~
+This example provides a blueprint for the design of more complex scenarios, for instance, a dynamic planning where the provider has to account for the existing users before releasing or relocating them.
 
 ## Grafana
