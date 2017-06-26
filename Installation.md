@@ -1,8 +1,8 @@
-#Installation
+# Installation
 
 The following section will guide you through the required steps to install the library. The given commands are for Ubuntu 14.04 and may vary for other UNIX distributions. An installation script and VagrantFile are also included in the repository's root to automatize this process (tested on Ubuntu 14.04 and debian/jessie64 official box with VirtualBox, respectively).
 
-##Mandatory dependencies
+## Mandatory dependencies
 * libfftw: FFT computation
 ~~~
 sudo apt-get install libfftw3-dev libfftw3-doc
@@ -14,7 +14,7 @@ sudo apt-get install libboost-all-dev libusb-1.0-0-dev python-mako doxygen pytho
 sudo apt-get install libuhd-dev libuhd003 uhd-host
 ~~~
 
-##Optional dependencies
+## Optional dependencies
 * Boost: support libraries for C++
 ~~~
 sudo apt-get install libboost-system-dev libboost-test-dev libboost-thread-dev libqwt-dev libqt4-dev
@@ -39,7 +39,7 @@ sudo make install
 ~~~
 * Matlab/Octave: if there is an existing installation it will be detected by Cmake, for acceleration purposes.
 
-##Library installation
+## Library installation
 Use the following instructions:
 ~~~
 git clone https://github.com/oocran/vbbu.git
@@ -49,8 +49,15 @@ cd build
 cmake ../
 sudo make install 
 ~~~
-
-##Recommended practices
+* InfluxDB: monitoring database
+~~~
+sudo apt-get install influxdb
+~~~
+* Grafana: real-time data visualization
+~~~
+sudo apt-get install apt-transport-https grafana
+~~~
+## Recommended practices
 Edit the `/etc/sysctl.conf` file and add the following lines to change the read/write buffer size:
 
 ~~~
