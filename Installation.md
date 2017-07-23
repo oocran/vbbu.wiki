@@ -1,6 +1,6 @@
 # Installation
 
-The following section will guide you through the required steps to install the library. The given commands are for Ubuntu 14.04 and may vary for other UNIX distributions. An installation script and VagrantFile are also included in the repository's root to automatize this process (tested on Ubuntu 14.04 and debian/jessie64 official box with VirtualBox, respectively).
+The following section will guide you through the required steps to install the library. The given commands are for Ubuntu 14.04 and may vary for other UNIX distributions. An installation script (`install`) and VagrantFile are also included in the repository's root to automatize this process (tested on Ubuntu 14.04 and debian/jessie64 official box with VirtualBox, respectively).
 
 ## Mandatory dependencies
 * libfftw: FFT computation
