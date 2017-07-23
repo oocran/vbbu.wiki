@@ -40,7 +40,7 @@ Start the service with the following command:
 sudo service influxdb start
 ~~~
 To change default user, password or configuration edit file in `/etc/grafana/grafana.ini`.
-Type `influx` to start the InfluxDB shell and execute `CREATE DATABASE your_database_name`. Default DB name for OOCRAN is `oocran`. DEfault port is `8086`.
+Type `influx` to start the InfluxDB shell and execute `CREATE DATABASE your_database_name`. Default DB name for OOCRAN is `oocran`. Default port is `8086`.
 Run `pdsch_ue` with the `-E` argument to enable real-time monitoring with the default parameters or specify any of the following options (default):
 ~~~
 ./pdsch_ue -E -B [DataBase name (oocran)] -N [NVF name (OOCRAN)] -I [IP (localhost)] -R [User (admin)] -W [Password (oocran)]
