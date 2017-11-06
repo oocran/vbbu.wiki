@@ -14,6 +14,10 @@ $ dpkg -i bbu.deb
 Then, you can use `bbutx` or `bburx` to run, respectively, the transmitter or receiver with the parameters specified in `/etc/bbu/bbu.conf`.
 
 ### RPM
+The other very popular Linux family is the RPM one. To install `.rpm` packages use:
+~~~
+$ rpm –ivh packagename.rpm
+~~~
 
 ### NIX
 NixOS is a Linux distribution built on top of the Nix package manager. The `.nix` file contains the instructions and dependencies necessary to build and/or install OOCRAN in NixOS. 
