@@ -9,14 +9,14 @@ The latest OOCRAN release includes packages to install it in different UNIX dist
 ### DEB
 Debian is one of the most popular Linux distributions. Ubuntu or Linux Mint have been built based on Debian. The `.deb` file contains executable files, documentation, and libraries. It can be installed with:
 ~~~
-$ dpkg -i bbu.deb
+$ dpkg -i bbu_4.0.2.deb
 ~~~
 Then, you can use `bbutx` or `bburx` to run, respectively, the transmitter or receiver with the parameters specified in `/etc/bbu/bbu.conf`.
 
 ### RPM
 The other very popular Linux family is the RPM one. To install `.rpm` packages use:
 ~~~
-$ rpm –ivh packagename.rpm
+$ rpm –ivh bbu_4.0.2.rpm
 ~~~
 
 ### NIX
@@ -24,12 +24,12 @@ NixOS is a Linux distribution built on top of the Nix package manager. The `.nix
 
 You can build the file using:
 ~~~
-$ nix-build bbu.nix
+$ nix-build bbu_4.0.2.nix
 ~~~
 
 Or install it with:
 ~~~
-$ nix-env -f bbu.nix -i bbu1
+$ nix-env -f bbu_4.0.2.nix -i bbu
 ~~~
 
 
